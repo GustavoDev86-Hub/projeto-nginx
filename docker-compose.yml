@@ -1,0 +1,24 @@
+services:
+  servico-a:
+    image: nginx:alpine
+    volumes:
+      - ./site1:/usr/share/nginx/html
+    # Note que não abrimos "ports" aqui, o Nginx vai falar com ele internamente
+
+  servico-b:
+    image: nginx:alpine
+    volumes:
+      - ./site2:/usr/share/nginx/html
+
+  proxy-reverso:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+      - "8081:81"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - servico-a
+      - servico-b
+
+

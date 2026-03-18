@@ -1,0 +1,287 @@
+:root {
+            --bg-body: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff; /* Azul de link do GitHub */
+            
+            /* Cores das Badges (Tech Tags) */
+            --color-java: #f89820;
+            --color-selenium: #43b02a;
+            --color-spring: #6db33f;
+            --color-php: #777bb4;
+            --color-laravel: #ff2d20;
+            --color-javascript: #f7df1e;
+            --color-react: #61dafb;
+            --color-bootstrap: #7952b3;
+        }
+
+        /* Estilos Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            font-size: 16px;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h2, h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Container Principal - centraliza e dá largura máxima */
+        .container {
+            max-width: 1012px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 296px 1fr; /* Sidebar e Main Content */
+            gap: 24px;
+        }
+
+        /* --- Sidebar (Perfil) --- */
+        .sidebar {
+            position: sticky; top: 20px; align-self: start; 
+        }
+
+        .profile-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .profile-img-container {
+            margin-bottom: 24px;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-name h1 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .profile-username {
+            font-size: 20px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .profile-achievements {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .achievement-icon {
+            color: #88cfff; /* Azul mais claro para conquistas */
+            font-size: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        .profile-stats strong {
+            color: var(--text-primary);
+        }
+
+        /* --- Main Content (Projetos e Badges) --- */
+        .main-content {
+            display: grid;
+            grid-template-rows: auto auto auto;
+            gap: 24px;
+        }
+
+        /* Hero Section (Apresentação Principal) */
+        .hero-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 32px;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Stacks Section (Badges) */
+        .stacks-container {
+            margin-bottom: 24px;
+        }
+
+        .tech-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Estilo genérico das Badges */
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #000; /* Texto preto para a maioria, conforme imagem */
+            border-radius: 2em; /* Badges arredondadas */
+            text-transform: uppercase;
+        }
+
+        .tech-badge i { font-size: 14px; }
+
+        /* Cores específicas de cada Badge - baseadas na imagem */
+        .badge-java { background-color: var(--color-java); color: #fff; }
+        .badge-selenium { background-color: var(--color-selenium); color: #fff; }
+        .badge-spring { background-color: var(--color-spring); color: #fff; }
+        .badge-php { background-color: var(--color-php); color: #fff; }
+        .badge-laravel { background-color: var(--color-laravel); color: #fff; }
+        .badge-javascript { background-color: var(--color-javascript); }
+        .badge-react { background-color: var(--color-react); }
+        .badge-bootstrap { background-color: var(--color-bootstrap); color: #fff; }
+
+        /* Projects Section (Grid de Projetos) */
+        .projects-section h2 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        /* Card de Projeto Individual */
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .project-header i {
+            color: var(--text-secondary);
+        }
+
+        .project-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .project-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            flex-grow: 1; /* Faz o texto ocupar espaço para alinhar o rodapé */
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Cor do "ponto" de linguagem (Java) */
+        .lang-color {
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-java);
+            border-radius: 50%;
+        }
+
+        /* Contato Section */
+        .contact-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 24px;
+            margin-top: 16px;
+        }
+
+        .social-links a { color: var(--text-secondary); }
+        .social-links a:hover { color: var(--accent); }
+
+        /* Media Query para Responsividade em Dispositivos Móveis */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr; /* Coluna única em telas menores */
+            }
+
+            .hero-title { font-size: 24px; }
+            .hero-section { padding: 20px; }
+        }
